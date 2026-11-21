@@ -52,6 +52,7 @@ iniconfig==2.3.0
 jinja2==3.1.6
     # via
     #   cookiecutter
+    #   unicoda
     #   zensical
 jsbeautifier==2.0.3
     # via
