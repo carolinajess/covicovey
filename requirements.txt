@@ -149,7 +149,7 @@ typos==1.50.2
     # via covicovey (pyproject.toml)
 tzdata==2026.4
     # via arrow
-unicoda @ git+https://github.com/covingtron/unicoda.git@d24241744be44d28dd4e3b2ce7dd6d9f70751cf0
+unicoda @ git+https://github.com/covingtron/unicoda.git@7ced2ebe40913f15896983351e0cfc696eb55b59
     # via covicovey (pyproject.toml)
 urllib3==2.8.0
     # via requests

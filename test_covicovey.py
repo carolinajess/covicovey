@@ -30,15 +30,15 @@ def test_unicode_music_fence() -> None:
         extensions=config['markdown_extensions'],
         extension_configs=config['mdx_configs'],
     )
-    assert '<figure class="unicoda-music">' in html
-    assert html.count('class="measure"') == 11
-    assert html.count('class="measure final"') == 1
-    assert html.count('class="event"') == 44
-    assert html.count('class="clef"') == 1
-    assert 'class="key"' not in html
-    assert html.count('class="meter"') == 2
-    assert '\U0001d15f' in html  # MUSICAL SYMBOL QUARTER NOTE
-    rows = parse(html, namespaceHTMLElements=False).findall('.//div[@class="lyrics"]')
+    score = parse(html, namespaceHTMLElements=False).find('.//figure[@class="unicoda"]')
+    assert score is not None
+    assert len(score.findall('./div[@class="measure"]')) == 12
+    staff = score.findall('./div[@class="measure"]/div/span')
+    positions = [span.attrib['data-pos'] for span in staff]
+    assert [position for position in positions if '-' in position] == ['G-2', 'c-1', 'a-1']
+    assert sum('-' not in position for position in positions) == 44
+    assert any(span.text == '\U0001d15f' for span in staff)  # MUSICAL SYMBOL QUARTER NOTE
+    rows = score.findall('./div[@class="measure"]/p')
     assert len(rows) == 12
     assert sum(map(len, rows)) == 44
     lyrics = [[(span.text or '').strip() for span in row] for row in rows]
