@@ -3,11 +3,10 @@
 cov.ing is shared: mublog owns the zone root, its route, and the append-slash ruleset.
 """
 
-from helicopyter import Block
+from helicopyter import Block, provide
 from helicopyter.cloudflare import jam
-from stacks.base import provide
 
-provide('cloudflare/cloudflare', '5.27.0-startup.2')
+provide('cloudflare/cloudflare', '5.30.0')
 
 # Homework owns the proxied wildcard previews require; forget it without destroying
 Block('removed')(**{
